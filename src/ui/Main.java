@@ -23,13 +23,13 @@ public class Main {
             System.out.println("2. Listar alunos");
             System.out.println("3. Inativar aluno");
             System.out.println("4. Cadastrar plano (Mensal/Anual)");
-            System.out.println("5. Listar planos (Polimorfismo)");
-            System.out.println("6. Nova matricula");
-            System.out.println("7. Aplicar desconto em matricula");
+            System.out.println("5. Listar planos ");
+            System.out.println("6. Nova matrícula");
+            System.out.println("7. Aplicar desconto em matrícula");
             System.out.println("8. Alterar status (Confirmar / Concluir / Cancelar)");
-            System.out.println("9. Relatorios gerenciais");
+            System.out.println("9. Relatórios gerenciais");
             System.out.println("0. Sair");
-            System.out.print("Opcao: ");
+            System.out.print("Opção: ");
 
             try {
                 opcao = Integer.parseInt(sc.nextLine());
@@ -71,11 +71,11 @@ public class Main {
                         System.out.print("ID aluno: "); String idA = sc.nextLine();
                         System.out.print("Codigo plano: "); String codP = sc.nextLine();
                         Matricula m = service.abrirMatricula(codM, idA, codP);
-                        System.out.printf("Matricula %s criada. Total: R$ %.2f%n", m.getCodigo(), m.getValorTotal());
+                        System.out.printf("Matrícula %s criada. Total: R$ %.2f%n", m.getCodigo(), m.getValorTotal());
                     }
                     case 7 -> {
-                        System.out.print("Codigo matricula: "); Matricula m = service.buscarMatriculaPorCodigo(sc.nextLine());
-                        if (m == null) throw new IllegalArgumentException("Matricula nao encontrada.");
+                        System.out.print("Código matrícula: "); Matricula m = service.buscarMatriculaPorCodigo(sc.nextLine());
+                        if (m == null) throw new IllegalArgumentException("Matrícula nao encontrada.");
                         System.out.print("Politica (1-Estudante 20% max, 2-Promocional R$30 max): ");
                         int pol = Integer.parseInt(sc.nextLine());
                         System.out.print("Percentual solicitado: "); double pct = Double.parseDouble(sc.nextLine());
@@ -84,9 +84,9 @@ public class Main {
                         System.out.printf("Novo total: R$ %.2f%n", m.getValorTotal());
                     }
                     case 8 -> {
-                        System.out.print("Codigo matricula: "); Matricula m = service.buscarMatriculaPorCodigo(sc.nextLine());
-                        if (m == null) throw new IllegalArgumentException("Matricula nao encontrada.");
-                        System.out.print("Acao (1-Confirmar, 2-Concluir, 3-Cancelar): ");
+                        System.out.print("Código matrícula: "); Matricula m = service.buscarMatriculaPorCodigo(sc.nextLine());
+                        if (m == null) throw new IllegalArgumentException("Matrícula não encontrada.");
+                        System.out.print("Ação (1-Confirmar, 2-Concluir, 3-Cancelar): ");
                         int acao = Integer.parseInt(sc.nextLine());
                         if (acao == 1) m.confirmar();
                         else if (acao == 2) m.concluir();
@@ -99,16 +99,16 @@ public class Main {
                     }
                 }
             } catch (Exception e) {
-                System.out.println("Operacao bloqueada: " + e.getMessage());
+                System.out.println("Operação bloqueada: " + e.getMessage());
             }
         }
         sc.close();
     }
 
     private static void carregarDadosExemplo(AcademiaService service) {
-        service.cadastrarAluno(new Aluno("A1", "Lucas Silva", "111.111.111-11"));
+        service.cadastrarAluno(new Aluno("A1", "Diogo Santos", "111.111.111-11"));
         service.cadastrarAluno(new Aluno("A2", "Mariana Costa", "222.222.222-22"));
-        service.cadastrarPlano(new PlanoMensal("P1", "Musculacao Mensal", 120.0, 30.0));
+        service.cadastrarPlano(new PlanoMensal("P1", "Musculação Mensal", 120.0, 30.0));
         service.cadastrarPlano(new PlanoAnual("P2", "Anual Completo", 1200.0, 15.0, 12));
 
         Matricula m1 = service.abrirMatricula("M1", "A1", "P1");
