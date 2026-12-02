@@ -10,7 +10,7 @@ Certifique-se de ter o **Git** e o **JDK 27.0.1.1 (Java)** instalados no computa
 
 1. **Clonar o repositório:**
    ```bash
-   git clone [https://github.com/uDeivid21/academia-java.git](https://github.com/uDeivid21/academia-java.git)
+   git clone https://github.com/uDeivid21/academia-java.git
    cd academia-java
 
 2. **Compilar os arquivos Java (gera os .class na pasta out):**
