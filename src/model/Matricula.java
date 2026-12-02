@@ -66,8 +66,8 @@ public class Matricula {
     }
 
     public void aplicarPoliticaDesconto(PoliticaDesconto politica, double percentual) {
-        if (status == StatusMatricula.CANCELADA) {
-            throw new IllegalStateException("Matricula cancelada nao recebe desconto.");
+        if (status == StatusMatricula.CANCELADA || status == StatusMatricula.CONCLUIDA) {
+            throw new IllegalStateException("Matricula cancelada ou concluida nao recebe desconto.");
         }
         if (politica != null) {
             double desconto = politica.calcularDesconto(plano.calcularValorFinal(), percentual);
@@ -94,6 +94,9 @@ public class Matricula {
     }
 
     public void concluir() {
+        if (status == StatusMatricula.CANCELADA) {
+            throw new IllegalStateException("Matricula cancelada nao pode ser concluida.");
+        }
         this.status = StatusMatricula.CONCLUIDA;
     }
 

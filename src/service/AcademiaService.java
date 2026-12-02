@@ -29,7 +29,7 @@ public class AcademiaService {
 
     public void inativarAluno(String id) {
         Aluno aluno = buscarAlunoPorId(id);
-        if (aluno == null) throw new IllegalArgumentException("Aluno nao encontrado.");
+        if (aluno == null) throw new IllegalArgumentException("Aluno não encontrado.");
         boolean possuiAtiva = false;
         for (Matricula m : matriculas) {
             if (m.getAluno().getId().equalsIgnoreCase(id)
@@ -62,7 +62,7 @@ public class AcademiaService {
 
     public void desativarPlano(String codigo) {
         Plano plano = buscarPlanoPorCodigo(codigo);
-        if (plano == null) throw new IllegalArgumentException("Plano não encontrado!");
+        if (plano == null) throw new IllegalArgumentException("Plano não encontrado.");
         boolean possuiAtiva = false;
         for (Matricula m : matriculas) {
             if (m.getPlano().getCodigo().equalsIgnoreCase(codigo)
@@ -76,7 +76,9 @@ public class AcademiaService {
 
     public Matricula abrirMatricula(String codigo, String idAluno, String codPlano) {
         Aluno aluno = buscarAlunoPorId(idAluno);
+        if (aluno == null) throw new IllegalArgumentException("Aluno não encontrado.");
         Plano plano = buscarPlanoPorCodigo(codPlano);
+        if (plano == null) throw new IllegalArgumentException("Plano não encontrado.");
         Matricula matricula = new Matricula(codigo, aluno, plano);
         matriculas.add(matricula);
         return matricula;

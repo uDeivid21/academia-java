@@ -7,10 +7,10 @@ public abstract class Plano {
     private boolean ativo;
 
     public Plano(String codigo, String nome, double valorBase) {
-        if (codigo == null || codigo.isBlank() || nome == null || nome.isBlank()){
+        if (codigo == null || codigo.isBlank() || nome == null || nome.isBlank()) {
             throw new IllegalArgumentException("Código e nome do plano são obrigatórios!");
         }
-        if (valorBase <= 0){
+        if (valorBase <= 0) {
             throw new IllegalArgumentException("Valor da base tem que maior que zero.");
         }
         this.codigo = codigo;
@@ -35,9 +35,9 @@ public abstract class Plano {
         return ativo;
     }
 
-    public void desativar(boolean possuiMatriculaAtiva){
-        if (possuiMatriculaAtiva){
-            throw new IllegalStateException("Não é possível desativar o plano com matrícula ativa");
+    public void desativar(boolean possuiMatriculaAtiva) {
+        if (possuiMatriculaAtiva) {
+            throw new IllegalStateException("Não é possível desativar o plano com matrícula ativa!");
         }
         this.ativo = false;
     }
